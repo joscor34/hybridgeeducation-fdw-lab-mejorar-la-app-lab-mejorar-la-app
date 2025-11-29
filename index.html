@@ -23,6 +23,10 @@
                 <input type="number" id="calificacion" min="1" max="10" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
             </div>
             <div class="mb-4">
+                <label for="imagen" class="bock text-gray-700 font-bold mb-2">URL</label>
+                <input type="url" id="imagen" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+            </div>
+            <div class="mb-4">
                 <label for="resena" class="block text-gray-700 font-bold mb-2">Reseña</label>
                 <textarea id="resena" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" rows="4" required></textarea>
             </div>
@@ -35,6 +39,7 @@
                     <th class="py-2 px-4 border-b-2 border-gray-300 text-left text-sm font-semibold text-gray-600">Año</th>
                     <th class="py-2 px-4 border-b-2 border-gray-300 text-left text-sm font-semibold text-gray-600">Calificación</th>
                     <th class="py-2 px-4 border-b-2 border-gray-300 text-left text-sm font-semibold text-gray-600">Reseña</th>
+                    <th class="py-2 px-4 border-b-2 border-gray-300 text-left text-sm font-semibold text-gray-600">URL</th>
                 </tr>
             </thead>
             <tbody id="cuerpoTablaPeliculas">
@@ -51,6 +56,7 @@
             const titulo = document.getElementById('titulo').value;
             const anio = document.getElementById('anio').value;
             const calificacion = document.getElementById('calificacion').value;
+            const URL = document.getElementById("imagen").value;
             const resena = document.getElementById('resena').value;
 
             // Crear una nueva fila en la tabla
@@ -62,6 +68,12 @@
                 <td class="py-2 px-4 border-b border-gray-300">${anio}</td>
                 <td class="py-2 px-4 border-b border-gray-300">${calificacion}</td>
                 <td class="py-2 px-4 border-b border-gray-300">${resena}</td>
+                <td class="py-2 px-4 bordee-b border-gray-300">
+                    <a href="${imagen}" target="_blank" class="text-blue-600 underline">Ver</a>
+                </td>
+                <td class="py-2 px-4 border-b">
+                    <a href="${imagen}" alt="Poster" class="w-24 h-32 object-cover rounded">
+                </td>
             `;
 
             // Añadir la nueva fila al cuerpo de la tabla
