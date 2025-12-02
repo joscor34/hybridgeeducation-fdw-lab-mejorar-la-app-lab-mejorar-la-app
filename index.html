@@ -23,6 +23,10 @@
                 <input type="number" id="calificacion" min="1" max="10" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
             </div>
             <div class="mb-4">
+                <label for="image" class="block text-gray-700 font-bold mb-2">URL Portada</label>
+                <input type="url" id="image" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+            </div>
+            <div class="mb-4">
                 <label for="resena" class="block text-gray-700 font-bold mb-2">Reseña</label>
                 <textarea id="resena" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" rows="4" required></textarea>
             </div>
@@ -31,6 +35,7 @@
         <table class="min-w-full bg-white">
             <thead>
                 <tr>
+                    <th class="py-2 px-4 border-b-2 border-gray-300 text-left text-sm font-semibold text-gray-600">Portada</th>
                     <th class="py-2 px-4 border-b-2 border-gray-300 text-left text-sm font-semibold text-gray-600">Título</th>
                     <th class="py-2 px-4 border-b-2 border-gray-300 text-left text-sm font-semibold text-gray-600">Año</th>
                     <th class="py-2 px-4 border-b-2 border-gray-300 text-left text-sm font-semibold text-gray-600">Calificación</th>
@@ -51,6 +56,7 @@
             const titulo = document.getElementById('titulo').value;
             const anio = document.getElementById('anio').value;
             const calificacion = document.getElementById('calificacion').value;
+            const image = document.getElementById('image').value;
             const resena = document.getElementById('resena').value;
 
             // Crear una nueva fila en la tabla
@@ -58,6 +64,9 @@
 
             // Añadir celdas a la fila
             nuevaFila.innerHTML = `
+                <td class="py-2 px-4 border-b border-gray-300">
+                    <img src="${image}" alt="${titulo}" class="w-12 h-20 object-cover rounded">
+                </td>
                 <td class="py-2 px-4 border-b border-gray-300">${titulo}</td>
                 <td class="py-2 px-4 border-b border-gray-300">${anio}</td>
                 <td class="py-2 px-4 border-b border-gray-300">${calificacion}</td>
