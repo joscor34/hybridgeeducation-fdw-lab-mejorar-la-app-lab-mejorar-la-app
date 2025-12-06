@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HybridgeFlix</title>
+    <title>HybridgeFlix - Kassandra</title>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 </head>
 <body class="bg-gray-100 p-6">
+
     <div class="max-w-2xl mx-auto bg-white p-6 rounded-lg shadow-lg">
         <h1 class="text-2xl font-bold mb-4">HybridgeFlix</h1>
         <form id="formularioPelicula" class="mb-6">
@@ -26,50 +27,56 @@
                 <label for="resena" class="block text-gray-700 font-bold mb-2">Reseña</label>
                 <textarea id="resena" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" rows="4" required></textarea>
             </div>
-            <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Guardar</button>
+            <div class="mb-4">
+                <label for="imagenPelicula" class="block text-gray-700 font-bold mb-2">Imagen de la pelicula</label>
+                <input type="file" id="imagenPelicula" accept="image/*">
+            </div>
+
+            <button onclick="insertarRegistro()" id="btnGuardar" type="button" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">Guardar</button>
         </form>
         <table class="min-w-full bg-white">
-            <thead>
-                <tr>
-                    <th class="py-2 px-4 border-b-2 border-gray-300 text-left text-sm font-semibold text-gray-600">Título</th>
-                    <th class="py-2 px-4 border-b-2 border-gray-300 text-left text-sm font-semibold text-gray-600">Año</th>
-                    <th class="py-2 px-4 border-b-2 border-gray-300 text-left text-sm font-semibold text-gray-600">Calificación</th>
-                    <th class="py-2 px-4 border-b-2 border-gray-300 text-left text-sm font-semibold text-gray-600">Reseña</th>
-                </tr>
-            </thead>
-            <tbody id="cuerpoTablaPeliculas">
-                <!-- Los registros de las películas se añadirán aquí -->
-            </tbody>
-        </table>
+        <thead>
+            <tr>
+                <th class="py-2 px-4 border-b-2 border-gray-300 text-left text-sm font-semibold text-gray-600">Título</th>
+                <th class="py-2 px-4 border-b-2 border-gray-300 text-left text-sm font-semibold text-gray-600">Año</th>
+                <th class="py-2 px-4 border-b-2 border-gray-300 text-left text-sm font-semibold text-gray-600">Calificación</th>
+                <th class="py-2 px-4 border-b-2 border-gray-300 text-left text-sm font-semibold text-gray-600">Reseña</th>
+                <th class ="py-2 px-4 border-b-2 border-gray-300 text-left text-sm font-semibold text-gray-600">Imagen</th>
+            </tr>
+        </thead>
+        <tbody id="cuerpoTablaPeliculas">
+            <!-- Los registros de las películas se añadirán aquí -->
+        </tbody>
+    </table>
     </div>
-
     <script>
-        document.getElementById('formularioPelicula').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Obtener valores del formulario
+        function insertarRegistro() {
             const titulo = document.getElementById('titulo').value;
             const anio = document.getElementById('anio').value;
             const calificacion = document.getElementById('calificacion').value;
             const resena = document.getElementById('resena').value;
+            const imagenPelicula = document.getElementById('imagenPelicula').files[0];
 
-            // Crear una nueva fila en la tabla
+            console.log("Título: " + titulo);
+            console.log("Año: " + anio);
+            console.log("Calificación: " + calificacion);
+            console.log("Reseña: " + resena);
+
             const nuevaFila = document.createElement('tr');
 
-            // Añadir celdas a la fila
             nuevaFila.innerHTML = `
                 <td class="py-2 px-4 border-b border-gray-300">${titulo}</td>
                 <td class="py-2 px-4 border-b border-gray-300">${anio}</td>
                 <td class="py-2 px-4 border-b border-gray-300">${calificacion}</td>
                 <td class="py-2 px-4 border-b border-gray-300">${resena}</td>
+                <td class="py-2 px-4 border-b border-gray-300">
+                    <img src="${URL.createObjectURL(imagenPelicula)}" alt="Imagen" class="w-10 h-15 object-cover">
+                </td>
             `;
 
-            // Añadir la nueva fila al cuerpo de la tabla
             document.getElementById('cuerpoTablaPeliculas').appendChild(nuevaFila);
-
-            // Limpiar el formulario
             document.getElementById('formularioPelicula').reset();
-        });
+        }
     </script>
 </body>
 </html>
